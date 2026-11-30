@@ -5,12 +5,10 @@
   "description": "Forge framework monorepo",
   "type": "module",
   "workspaces": [
-    "packages/*",
-    "examples/*"
+    "packages/*"
   ],
   "scripts": {
     "build": "npm run build --workspace=@forge/router && npm run build --workspace=@forge/core && npm run build --workspace=@forge/auth && npm run build --workspace=@forge/validation && npm run build --workspace=@forge/cli",
-    "dev": "npm run build && npm run dev --workspace=@forge/example-hello",
     "test": "npm run test --workspaces --if-present",
     "pack:check": "npm run build && npm pack --workspace=@forge/router --dry-run && npm pack --workspace=@forge/core --dry-run && npm pack --workspace=@forge/auth --dry-run && npm pack --workspace=@forge/validation --dry-run && npm pack --workspace=@forge/cli --dry-run",
     "release:order": "node -e \"console.log('Publish order: @forge/router -> @forge/core -> @forge/auth @forge/validation @forge/cli')\""

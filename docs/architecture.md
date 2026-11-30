@@ -10,8 +10,6 @@ forge/
     auth/          @forge/auth
     validation/    @forge/validation
     cli/           @forge/cli
-  examples/
-    hello-world/
   docs/
 ```
 
@@ -24,12 +22,12 @@ forge/
         ^              |
 @forge/auth            |
 @forge/validation      |
-@forge/cli -------------+
+@forge/cli
 ```
 
 - `@forge/core` depends on `@forge/router`
 - `@forge/auth` and `@forge/validation` depend on `@forge/core`
-- `@forge/cli` depends on `@forge/core`
+- Install what you need from npm; core alone is enough for a basic API
 
 ## Request pipeline
 
@@ -37,10 +35,10 @@ forge/
 Client
   -> node:http Server
   -> AsyncLocalStorage request context
-  -> parse path/query (no URL alloc)
+  -> parse path/query
   -> trie router match
   -> optional body parse (skipped for GET/HEAD/OPTIONS)
-  -> global middleware compose
+  -> global middleware
   -> route handler
        -> route middlewares
        -> guards
@@ -51,19 +49,17 @@ Client
   -> HttpException mapping on errors
 ```
 
-## Performance choices
+## Performance
 
-- Method-scoped trie router (static segments preferred over params)
-- Skip body parsing for `GET` / `HEAD` / `OPTIONS` and `Content-Length: 0`
-- Manual query parsing instead of `new URL(...)` per request
-- Tunable `keepAliveTimeout`, `headersTimeout`, `requestTimeout`
-- `clusterListen` via `node:cluster` for multi-core
+- Method-scoped trie router
+- Skip body parsing for safe methods and empty bodies
+- Manual query parsing
+- Tunable keep-alive / header / request timeouts
+- `clusterListen` via `node:cluster`
 
 ## Security primitives
 
-Implemented with Node builtins only (`node:crypto`):
+Node builtins only (`node:crypto`):
 
-- **Tokenize** — HS256 HMAC tokens with required secret
-- **Encrypt** — scrypt password hashes with per-hash random salt
-
-No npm packages such as `jsonwebtoken` or `bcrypt` are required.
+- **ForgeTokenize** — HS256 HMAC, required secret
+- **ForgeEncrypt** — scrypt + random salt per hash
