@@ -1,4 +1,4 @@
-# @forge/cli
+# @jawad-dakhan-soomro/forge-cli
 
 Command-line tooling for Forge apps.
 
@@ -20,7 +20,7 @@ npx forge init [dir]
 
 Creates (if missing):
 
-- `package.json` with `@forge/core`, `@forge/router`, `@forge/auth`, `@forge/validation`
+- `package.json` with `@jawad-dakhan-soomro/forge-core`, `@jawad-dakhan-soomro/forge-router`, `@jawad-dakhan-soomro/forge-auth`, `@jawad-dakhan-soomro/forge-validation`
 - `src/main.ts` minimal server
 
 Then:
@@ -34,7 +34,7 @@ npm run dev
 ## Programmatic use
 
 ```ts
-import { runCli } from '@forge/cli'
+import { runCli } from '@jawad-dakhan-soomro/forge-cli'
 
 await runCli(['init', 'my-app'])
 ```

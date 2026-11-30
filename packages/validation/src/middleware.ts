@@ -1,5 +1,5 @@
-import type { Middleware } from '@forge/core'
-import { BadRequestException } from '@forge/core'
+import type { Middleware } from '@jawad-dakhan-soomro/forge-core'
+import { BadRequestException } from '@jawad-dakhan-soomro/forge-core'
 import {
   ForgeValidate,
   ForgeValidationError,

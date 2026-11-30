@@ -1,5 +1,5 @@
-import type { Middleware } from '@forge/core'
-import { UnauthorizedException } from '@forge/core'
+import type { Middleware } from '@jawad-dakhan-soomro/forge-core'
+import { UnauthorizedException } from '@jawad-dakhan-soomro/forge-core'
 import {
   ForgeTokenize,
   ForgeTokenError,

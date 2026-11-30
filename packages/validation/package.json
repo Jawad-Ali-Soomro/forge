@@ -1,5 +1,5 @@
 {
-  "name": "@forge/validation",
+  "name": "@jawad-dakhan-soomro/forge-validation",
   "version": "0.1.0",
   "description": "Forge schema validation and request validate middleware",
   "type": "module",
@@ -13,44 +13,29 @@
       "default": "./dist/index.js"
     }
   },
-  "files": [
-    "dist",
-    "LICENSE",
-    "README.md"
-  ],
+  "files": ["dist", "LICENSE", "README.md"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build",
     "test": "node -e \"process.exit(0)\""
   },
   "peerDependencies": {
-    "@forge/core": "^0.1.0"
+    "@jawad-dakhan-soomro/forge-core": "^0.1.0"
   },
   "dependencies": {
-    "@forge/core": "^0.1.0"
+    "@jawad-dakhan-soomro/forge-core": "^0.1.0"
   },
-  "engines": {
-    "node": ">=20"
-  },
-  "keywords": [
-    "forge",
-    "validation",
-    "schema",
-    "middleware"
-  ],
-  "author": "Jawad Ali Soomro",
+  "engines": { "node": ">=20" },
+  "keywords": ["forge", "validation", "schema", "middleware"],
+  "author": "Jawad Dakhan Soomro",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
     "directory": "packages/validation"
   },
-  "bugs": {
-    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
-  },
+  "bugs": { "url": "https://github.com/Jawad-Ali-Soomro/forge/issues" },
   "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/validation#readme",
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": { "access": "public" },
   "sideEffects": false
 }

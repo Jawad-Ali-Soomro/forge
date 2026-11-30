@@ -1,13 +1,13 @@
-# @forge/core
+# @jawad-dakhan-soomro/forge-core
 
 HTTP framework core for [Forge](https://github.com/Jawad-Ali-Soomro/forge) — app, middleware, Nest-style decorators, guards, pipes, and interceptors.
 
 ```bash
-npm install @forge/core
+npm install @jawad-dakhan-soomro/forge-core
 ```
 
 ```ts
-import { Forge, Controller, Get } from '@forge/core'
+import { Forge, Controller, Get } from '@jawad-dakhan-soomro/forge-core'
 
 @Controller()
 class AppController {

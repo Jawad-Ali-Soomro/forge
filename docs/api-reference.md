@@ -1,6 +1,6 @@
 # API reference
 
-## @forge/core
+## @jawad-dakhan-soomro/forge-core
 
 ### Application
 
@@ -96,11 +96,11 @@ getRequestContext(): MiddlewareContext
 
 ### Re-exports
 
-`Router` `HttpMethod` `RouteHandler` from `@forge/router`
+`Router` `HttpMethod` `RouteHandler` from `@jawad-dakhan-soomro/forge-router`
 
 ---
 
-## @forge/router
+## @jawad-dakhan-soomro/forge-router
 
 ```ts
 class Router {
@@ -112,7 +112,7 @@ class Router {
 
 ---
 
-## @forge/auth
+## @jawad-dakhan-soomro/forge-auth
 
 ```ts
 class ForgeTokenize {
@@ -140,7 +140,7 @@ createForgeAuthGuard(secret, options?): ForgeAuthGuard
 
 ---
 
-## @forge/validation
+## @jawad-dakhan-soomro/forge-validation
 
 ```ts
 class ForgeValidate {
@@ -163,7 +163,7 @@ createForgeValidate(schema, options?: { target?: 'body' | 'query' | 'params' }):
 
 ---
 
-## @forge/cli
+## @jawad-dakhan-soomro/forge-cli
 
 ```ts
 runCli(args: string[]): Promise<void>

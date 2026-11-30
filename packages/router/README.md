@@ -1,13 +1,13 @@
-# @forge/router
+# @jawad-dakhan-soomro/forge-router
 
 High-performance trie router for [Forge](https://github.com/Jawad-Ali-Soomro/forge).
 
 ```bash
-npm install @forge/router
+npm install @jawad-dakhan-soomro/forge-router
 ```
 
 ```ts
-import { Router } from '@forge/router'
+import { Router } from '@jawad-dakhan-soomro/forge-router'
 
 const router = new Router()
 router.get('/users/:id', (req, res) => {})

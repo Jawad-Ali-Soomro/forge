@@ -45,10 +45,10 @@ async function initApp(dir = '.') {
             start: 'node --import tsx src/main.ts'
           },
           dependencies: {
-            '@forge/core': '^0.1.0',
-            '@forge/router': '^0.1.0',
-            '@forge/auth': '^0.1.0',
-            '@forge/validation': '^0.1.0'
+            '@jawad-dakhan-soomro/forge-core': '^0.1.0',
+            '@jawad-dakhan-soomro/forge-router': '^0.1.0',
+            '@jawad-dakhan-soomro/forge-auth': '^0.1.0',
+            '@jawad-dakhan-soomro/forge-validation': '^0.1.0'
           },
           devDependencies: {
             tsx: '^4.19.0',
@@ -69,7 +69,7 @@ async function initApp(dir = '.') {
   if (!(await exists(mainPath))) {
     await writeFile(
       mainPath,
-      `import { Forge } from '@forge/core'
+      `import { Forge } from '@jawad-dakhan-soomro/forge-core'
 
 const app = new Forge()
 

@@ -1,5 +1,5 @@
 {
-  "name": "@forge/core",
+  "name": "@jawad-dakhan-soomro/forge-core",
   "version": "0.1.0",
   "description": "Forge HTTP framework core — app, middleware, decorators, guards, pipes, interceptors",
   "type": "module",
@@ -13,44 +13,26 @@
       "default": "./dist/index.js"
     }
   },
-  "files": [
-    "dist",
-    "LICENSE",
-    "README.md"
-  ],
+  "files": ["dist", "LICENSE", "README.md"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build",
     "test": "node -e \"process.exit(0)\""
   },
   "dependencies": {
-    "@forge/router": "^0.1.0"
+    "@jawad-dakhan-soomro/forge-router": "^0.1.0"
   },
-  "engines": {
-    "node": ">=20"
-  },
-  "keywords": [
-    "forge",
-    "http",
-    "framework",
-    "express",
-    "decorators",
-    "middleware",
-    "nodejs"
-  ],
-  "author": "Jawad Ali Soomro",
+  "engines": { "node": ">=20" },
+  "keywords": ["forge", "http", "framework", "express", "decorators", "middleware", "nodejs"],
+  "author": "Jawad Dakhan Soomro",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
     "directory": "packages/core"
   },
-  "bugs": {
-    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
-  },
+  "bugs": { "url": "https://github.com/Jawad-Ali-Soomro/forge/issues" },
   "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/core#readme",
-  "publishConfig": {
-    "access": "public"
-  },
+  "publishConfig": { "access": "public" },
   "sideEffects": false
 }

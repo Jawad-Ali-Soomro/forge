@@ -1,59 +1,39 @@
-# Publishing to npm
+﻿# Publishing to npm
 
-Forge is published as scoped packages under `@forge/*`.
+Published under [jawad-dakhan-soomro](https://www.npmjs.com/~jawad-dakhan-soomro) as `@jawad-dakhan-soomro/forge-*`.
+
+The `@forge` scope on npm belongs to Atlassian and cannot be used.
 
 ## Packages
 
-| Package | npm |
-|---------|-----|
-| `@forge/router` | foundation (publish first) |
-| `@forge/core` | depends on router |
-| `@forge/auth` | depends on core |
-| `@forge/validation` | depends on core |
-| `@forge/cli` | standalone bin |
+| Package | Order |
+|---------|-------|
+| `@jawad-dakhan-soomro/forge-router` | 1 |
+| `@jawad-dakhan-soomro/forge-core` | 2 |
+| `@jawad-dakhan-soomro/forge-auth` | 3 |
+| `@jawad-dakhan-soomro/forge-validation` | 3 |
+| `@jawad-dakhan-soomro/forge-cli` | 4 |
 
-## One-time setup
-
-1. Create an [npm](https://www.npmjs.com/) account
-2. Create the `@forge` org/scope (or use a scope you own) and ensure you can publish public packages
-3. Login:
+## Login
 
 ```bash
 npm login
+npm whoami
 ```
 
-4. Confirm GitHub repo: `https://github.com/Jawad-Ali-Soomro/forge`
-
-## Build & verify
+## Build and publish
 
 ```bash
 npm run build
-npm run pack:check
+npm publish --workspace=@jawad-dakhan-soomro/forge-router --access public
+npm publish --workspace=@jawad-dakhan-soomro/forge-core --access public
+npm publish --workspace=@jawad-dakhan-soomro/forge-auth --access public
+npm publish --workspace=@jawad-dakhan-soomro/forge-validation --access public
+npm publish --workspace=@jawad-dakhan-soomro/forge-cli --access public
 ```
 
-`pack:check` dry-runs `npm pack` so you can confirm only `dist`, `LICENSE`, and `README.md` are included.
-
-## Publish order
+## Install
 
 ```bash
-npm publish --workspace=@forge/router
-npm publish --workspace=@forge/core
-npm publish --workspace=@forge/auth
-npm publish --workspace=@forge/validation
-npm publish --workspace=@forge/cli
+npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation
 ```
-
-Scoped packages use `"publishConfig": { "access": "public" }`.
-
-## Install as a consumer
-
-```bash
-npm install @forge/core @forge/auth @forge/validation
-npm install -g @forge/cli
-```
-
-## Version bumps
-
-Bump `version` in each package you release and keep internal ranges in sync (`^0.1.0` → next).
-
-Root workspace stays `"private": true` and is never published.

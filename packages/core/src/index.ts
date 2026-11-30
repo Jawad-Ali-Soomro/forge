@@ -26,8 +26,8 @@ export type { ClusterListenOptions } from './runtime/cluster.js'
 
 export { requestContext, getRequestContext } from './runtime/request-context.js'
 
-export { Router } from '@forge/router'
-export type { HttpMethod, RouteHandler } from '@forge/router'
+export { Router } from '@jawad-dakhan-soomro/forge-router'
+export type { HttpMethod, RouteHandler } from '@jawad-dakhan-soomro/forge-router'
 
 export {
   Controller,

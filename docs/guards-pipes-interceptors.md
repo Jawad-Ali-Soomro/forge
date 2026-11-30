@@ -5,8 +5,8 @@
 Guards decide whether a request may reach a handler.
 
 ```ts
-import type { CanActivate, ExecutionContext } from '@forge/core'
-import { ForbiddenException } from '@forge/core'
+import type { CanActivate, ExecutionContext } from '@jawad-dakhan-soomro/forge-core'
+import { ForbiddenException } from '@jawad-dakhan-soomro/forge-core'
 
 export class RolesGuard implements CanActivate {
   constructor(private readonly role: string) {}
@@ -50,10 +50,10 @@ Throwing `UnauthorizedException` / `ForbiddenException` yourself is preferred fo
 
 ### Built-in auth guard
 
-From `@forge/auth`:
+From `@jawad-dakhan-soomro/forge-auth`:
 
 ```ts
-import { createForgeAuthGuard } from '@forge/auth'
+import { createForgeAuthGuard } from '@jawad-dakhan-soomro/forge-auth'
 
 @UseGuards(createForgeAuthGuard(process.env.FORGE_AUTH_SECRET!))
 ```
@@ -75,7 +75,7 @@ Built-ins:
 Custom pipe:
 
 ```ts
-import type { PipeTransform } from '@forge/core'
+import type { PipeTransform } from '@jawad-dakhan-soomro/forge-core'
 
 export class TrimPipe implements PipeTransform<unknown, string> {
   transform(value: unknown): string {
@@ -106,7 +106,7 @@ import type {
   ForgeInterceptor,
   ExecutionContext,
   CallHandler
-} from '@forge/core'
+} from '@jawad-dakhan-soomro/forge-core'
 
 export class TimingInterceptor implements ForgeInterceptor {
   async intercept(ctx: ExecutionContext, next: CallHandler) {

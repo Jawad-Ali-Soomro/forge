@@ -5,28 +5,28 @@
 ```text
 forge/
   packages/
-    core/          @forge/core
-    router/        @forge/router
-    auth/          @forge/auth
-    validation/    @forge/validation
-    cli/           @forge/cli
+    core/          @jawad-dakhan-soomro/forge-core
+    router/        @jawad-dakhan-soomro/forge-router
+    auth/          @jawad-dakhan-soomro/forge-auth
+    validation/    @jawad-dakhan-soomro/forge-validation
+    cli/           @jawad-dakhan-soomro/forge-cli
   docs/
 ```
 
 ## Dependency graph
 
 ```text
-@forge/router          (standalone)
+@jawad-dakhan-soomro/forge-router          (standalone)
         ^
-@forge/core  ----------+
+@jawad-dakhan-soomro/forge-core  ----------+
         ^              |
-@forge/auth            |
-@forge/validation      |
-@forge/cli
+@jawad-dakhan-soomro/forge-auth            |
+@jawad-dakhan-soomro/forge-validation      |
+@jawad-dakhan-soomro/forge-cli
 ```
 
-- `@forge/core` depends on `@forge/router`
-- `@forge/auth` and `@forge/validation` depend on `@forge/core`
+- `@jawad-dakhan-soomro/forge-core` depends on `@jawad-dakhan-soomro/forge-router`
+- `@jawad-dakhan-soomro/forge-auth` and `@jawad-dakhan-soomro/forge-validation` depend on `@jawad-dakhan-soomro/forge-core`
 - Install what you need from npm; core alone is enough for a basic API
 
 ## Request pipeline

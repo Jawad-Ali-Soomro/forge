@@ -4,7 +4,7 @@ import { once } from 'node:events'
 import { HttpRequest, type QueryValue } from '../http/http-request.js'
 import { HttpResponse } from '../http/http-response.js'
 import { parseRequestBody } from '../http/body-parser.js'
-import { Router } from '@forge/router'
+import { Router } from '@jawad-dakhan-soomro/forge-router'
 import { MiddlewareContext } from '../middleware/middleware-context.js'
 import { compose } from '../middleware/middleware-composer.js'
 import {

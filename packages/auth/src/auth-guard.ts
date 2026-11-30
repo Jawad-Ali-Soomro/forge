@@ -2,7 +2,7 @@ import {
   UnauthorizedException,
   type CanActivate,
   type ExecutionContext
-} from '@forge/core'
+} from '@jawad-dakhan-soomro/forge-core'
 import { ForgeTokenize, ForgeTokenError } from './tokenize.js'
 
 export class ForgeAuthGuard implements CanActivate {

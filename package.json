@@ -8,10 +8,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspace=@forge/router && npm run build --workspace=@forge/core && npm run build --workspace=@forge/auth && npm run build --workspace=@forge/validation && npm run build --workspace=@forge/cli",
+    "build": "npm run build --workspace=@jawad-dakhan-soomro/forge-router && npm run build --workspace=@jawad-dakhan-soomro/forge-core && npm run build --workspace=@jawad-dakhan-soomro/forge-auth && npm run build --workspace=@jawad-dakhan-soomro/forge-validation && npm run build --workspace=@jawad-dakhan-soomro/forge-cli",
     "test": "npm run test --workspaces --if-present",
-    "pack:check": "npm run build && npm pack --workspace=@forge/router --dry-run && npm pack --workspace=@forge/core --dry-run && npm pack --workspace=@forge/auth --dry-run && npm pack --workspace=@forge/validation --dry-run && npm pack --workspace=@forge/cli --dry-run",
-    "release:order": "node -e \"console.log('Publish order: @forge/router -> @forge/core -> @forge/auth @forge/validation @forge/cli')\""
+    "pack:check": "npm run build && npm pack --workspace=@jawad-dakhan-soomro/forge-router --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-core --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-auth --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-validation --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-cli --dry-run",
+    "release:order": "node -e \"console.log('Publish order: @jawad-dakhan-soomro/forge-router -> @jawad-dakhan-soomro/forge-core -> @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation @jawad-dakhan-soomro/forge-cli')\""
   },
   "engines": {
     "node": ">=20"

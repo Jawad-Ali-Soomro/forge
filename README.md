@@ -2,7 +2,7 @@
 
 High-throughput HTTP framework for Node.js — Express-like DX, Nest-style decorators, and zero npm crypto dependencies for tokens and password hashing.
 
-[![npm](https://img.shields.io/npm/v/@forge/core.svg)](https://www.npmjs.com/package/@forge/core)
+[![npm](https://img.shields.io/npm/v/@jawad-dakhan-soomro/forge-core.svg)](https://www.npmjs.com/package/@jawad-dakhan-soomro/forge-core)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -18,38 +18,38 @@ High-throughput HTTP framework for Node.js — Express-like DX, Nest-style decor
 ### Core only
 
 ```bash
-npm install @forge/core
+npm install @jawad-dakhan-soomro/forge-core
 ```
 
 ### Recommended stack
 
 ```bash
-npm install @forge/core @forge/auth @forge/validation
+npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation
 ```
 
 ### Individual packages
 
 ```bash
-npm install @forge/router
-npm install @forge/auth
-npm install @forge/validation
-npm install -g @forge/cli
+npm install @jawad-dakhan-soomro/forge-router
+npm install @jawad-dakhan-soomro/forge-auth
+npm install @jawad-dakhan-soomro/forge-validation
+npm install -g @jawad-dakhan-soomro/forge-cli
 ```
 
 | Package | npm | Purpose |
 |---------|-----|---------|
-| `@forge/core` | `npm i @forge/core` | App, HTTP, middleware, decorators, guards, pipes |
-| `@forge/router` | `npm i @forge/router` | Trie router (also pulled in by core) |
-| `@forge/auth` | `npm i @forge/auth` | Tokenize + Encrypt + auth guards |
-| `@forge/validation` | `npm i @forge/validation` | Schema validation |
-| `@forge/cli` | `npm i -g @forge/cli` | Scaffold apps (`forge init`) |
+| `@jawad-dakhan-soomro/forge-core` | `npm i @jawad-dakhan-soomro/forge-core` | App, HTTP, middleware, decorators, guards, pipes |
+| `@jawad-dakhan-soomro/forge-router` | `npm i @jawad-dakhan-soomro/forge-router` | Trie router (also pulled in by core) |
+| `@jawad-dakhan-soomro/forge-auth` | `npm i @jawad-dakhan-soomro/forge-auth` | Tokenize + Encrypt + auth guards |
+| `@jawad-dakhan-soomro/forge-validation` | `npm i @jawad-dakhan-soomro/forge-validation` | Schema validation |
+| `@jawad-dakhan-soomro/forge-cli` | `npm i -g @jawad-dakhan-soomro/forge-cli` | Scaffold apps (`forge init`) |
 
 ## Quick start
 
 ### 1. Scaffold (optional)
 
 ```bash
-npx @forge/cli init my-app
+npx @jawad-dakhan-soomro/forge-cli init my-app
 cd my-app
 npm install
 npm run dev
@@ -58,7 +58,7 @@ npm run dev
 ### 2. Minimal server
 
 ```ts
-import { Forge, Controller, Get } from '@forge/core'
+import { Forge, Controller, Get } from '@jawad-dakhan-soomro/forge-core'
 
 @Controller()
 class AppController {
@@ -76,7 +76,7 @@ await app.listen(3000)
 ### 3. Functional routes
 
 ```ts
-import { Forge } from '@forge/core'
+import { Forge } from '@jawad-dakhan-soomro/forge-core'
 
 const app = new Forge()
 
@@ -89,7 +89,7 @@ await app.listen(3000)
 ### 4. Auth + validation
 
 ```bash
-npm install @forge/core @forge/auth @forge/validation
+npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation
 ```
 
 ```ts
@@ -102,13 +102,13 @@ import {
   User,
   UseGuards,
   BadRequestException
-} from '@forge/core'
+} from '@jawad-dakhan-soomro/forge-core'
 import {
   ForgeEncrypt,
   ForgeTokenize,
   createForgeAuthGuard
-} from '@forge/auth'
-import { ForgeValidate, ForgeValidationError } from '@forge/validation'
+} from '@jawad-dakhan-soomro/forge-auth'
+import { ForgeValidate, ForgeValidationError } from '@jawad-dakhan-soomro/forge-validation'
 
 const SECRET = process.env.FORGE_AUTH_SECRET ?? 'change-me'
 

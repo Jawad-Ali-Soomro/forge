@@ -24,17 +24,17 @@ Consumer-focused guides for installing and using Forge from npm.
 ## Install
 
 ```bash
-npm install @forge/core
-npm install @forge/auth @forge/validation
-npx @forge/cli init my-app
+npm install @jawad-dakhan-soomro/forge-core
+npm install @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation
+npx @jawad-dakhan-soomro/forge-cli init my-app
 ```
 
 ## Packages
 
 | Import | Docs |
 |--------|------|
-| `@forge/core` | [core.md](core.md), [decorators.md](decorators.md) |
-| `@forge/router` | [router.md](router.md) |
-| `@forge/auth` | [auth.md](auth.md) |
-| `@forge/validation` | [validation.md](validation.md) |
-| `@forge/cli` | [cli.md](cli.md) |
+| `@jawad-dakhan-soomro/forge-core` | [core.md](core.md), [decorators.md](decorators.md) |
+| `@jawad-dakhan-soomro/forge-router` | [router.md](router.md) |
+| `@jawad-dakhan-soomro/forge-auth` | [auth.md](auth.md) |
+| `@jawad-dakhan-soomro/forge-validation` | [validation.md](validation.md) |
+| `@jawad-dakhan-soomro/forge-cli` | [cli.md](cli.md) |

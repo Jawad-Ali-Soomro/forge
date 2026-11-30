@@ -1,16 +1,16 @@
-# @forge/cli
+# @jawad-dakhan-soomro/forge-cli
 
 CLI for [Forge](https://github.com/Jawad-Ali-Soomro/forge).
 
 ```bash
-npm install -g @forge/cli
+npm install -g @jawad-dakhan-soomro/forge-cli
 forge init my-app
 ```
 
 Or:
 
 ```bash
-npx @forge/cli init my-app
+npx @jawad-dakhan-soomro/forge-cli init my-app
 ```
 
 Commands: `init`, `version`, `help`

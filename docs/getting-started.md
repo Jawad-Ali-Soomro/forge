@@ -5,28 +5,28 @@
 ### Minimum
 
 ```bash
-npm install @forge/core
+npm install @jawad-dakhan-soomro/forge-core
 ```
 
-`@forge/router` is installed automatically as a dependency of `@forge/core`.
+`@jawad-dakhan-soomro/forge-router` is installed automatically as a dependency of `@jawad-dakhan-soomro/forge-core`.
 
 ### Full stack
 
 ```bash
-npm install @forge/core @forge/auth @forge/validation
+npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation
 ```
 
 ### CLI
 
 ```bash
-npm install -g @forge/cli
+npm install -g @jawad-dakhan-soomro/forge-cli
 forge init my-app
 ```
 
 Or without a global install:
 
 ```bash
-npx @forge/cli init my-app
+npx @jawad-dakhan-soomro/forge-cli init my-app
 cd my-app
 npm install
 npm run dev
@@ -35,20 +35,20 @@ npm run dev
 ### Package cheat sheet
 
 ```bash
-npm install @forge/core
-npm install @forge/router
-npm install @forge/auth
-npm install @forge/validation
-npm install @forge/cli
+npm install @jawad-dakhan-soomro/forge-core
+npm install @jawad-dakhan-soomro/forge-router
+npm install @jawad-dakhan-soomro/forge-auth
+npm install @jawad-dakhan-soomro/forge-validation
+npm install @jawad-dakhan-soomro/forge-cli
 ```
 
 | Package | Command |
 |---------|---------|
-| Core framework | `npm install @forge/core` |
-| Router only | `npm install @forge/router` |
-| Auth (tokens + hashing) | `npm install @forge/auth` |
-| Validation | `npm install @forge/validation` |
-| CLI | `npm install -g @forge/cli` |
+| Core framework | `npm install @jawad-dakhan-soomro/forge-core` |
+| Router only | `npm install @jawad-dakhan-soomro/forge-router` |
+| Auth (tokens + hashing) | `npm install @jawad-dakhan-soomro/forge-auth` |
+| Validation | `npm install @jawad-dakhan-soomro/forge-validation` |
+| CLI | `npm install -g @jawad-dakhan-soomro/forge-cli` |
 
 Requires **Node.js 20+**.
 
@@ -76,7 +76,7 @@ Decorators need `experimentalDecorators: true`.
 `src/main.ts`:
 
 ```ts
-import { Forge, Controller, Get, Post, Body } from '@forge/core'
+import { Forge, Controller, Get, Post, Body } from '@jawad-dakhan-soomro/forge-core'
 
 @Controller()
 class AppController {
@@ -106,7 +106,7 @@ npx tsx src/main.ts
 ## Functional style
 
 ```ts
-import { Forge } from '@forge/core'
+import { Forge } from '@jawad-dakhan-soomro/forge-core'
 
 const app = new Forge()
 
@@ -120,12 +120,12 @@ await app.listen(3000)
 ## Auth in 5 minutes
 
 ```bash
-npm install @forge/core @forge/auth
+npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth
 ```
 
 ```ts
-import { Forge, Controller, Get, Post, Body, User, UseGuards } from '@forge/core'
-import { ForgeEncrypt, ForgeTokenize, createForgeAuthGuard } from '@forge/auth'
+import { Forge, Controller, Get, Post, Body, User, UseGuards } from '@jawad-dakhan-soomro/forge-core'
+import { ForgeEncrypt, ForgeTokenize, createForgeAuthGuard } from '@jawad-dakhan-soomro/forge-auth'
 
 const SECRET = process.env.FORGE_AUTH_SECRET ?? 'dev-secret'
 
@@ -166,12 +166,12 @@ const ok = await ForgeEncrypt.compare('password123', hash)
 ## Validation
 
 ```bash
-npm install @forge/validation
+npm install @jawad-dakhan-soomro/forge-validation
 ```
 
 ```ts
-import { ForgeValidate, ForgeValidationError } from '@forge/validation'
-import { BadRequestException } from '@forge/core'
+import { ForgeValidate, ForgeValidationError } from '@jawad-dakhan-soomro/forge-validation'
+import { BadRequestException } from '@jawad-dakhan-soomro/forge-core'
 
 try {
   const data = ForgeValidate.object({

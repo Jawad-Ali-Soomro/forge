@@ -1,12 +1,12 @@
-# @forge/validation
+# @jawad-dakhan-soomro/forge-validation
 
 Lightweight schema validation without external schema libraries.
 
 ## ForgeValidate
 
 ```ts
-import { ForgeValidate, ForgeValidationError } from '@forge/validation'
-import { BadRequestException } from '@forge/core'
+import { ForgeValidate, ForgeValidationError } from '@jawad-dakhan-soomro/forge-validation'
+import { BadRequestException } from '@jawad-dakhan-soomro/forge-core'
 
 const schema = {
   username: ForgeValidate.string({ min: 3, max: 32 }),
@@ -61,7 +61,7 @@ if (!result.success) {
 ## createForgeValidate (middleware)
 
 ```ts
-import { createForgeValidate, ForgeValidate } from '@forge/validation'
+import { createForgeValidate, ForgeValidate } from '@jawad-dakhan-soomro/forge-validation'
 
 app.use(createForgeValidate({
   name: ForgeValidate.string({ min: 1 })
