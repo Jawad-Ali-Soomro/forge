@@ -1,0 +1,14 @@
+{
+  "name": "@forge/example-hello",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts"
+  },
+  "dependencies": {
+    "@forge/auth": "*",
+    "@forge/core": "*",
+    "@forge/router": "*",
+    "@forge/validation": "*"
+  }
+}
