@@ -1,6 +1,20 @@
 # Getting started
 
-## Install (monorepo)
+## Install from npm
+
+```bash
+npm install @forge/core
+npm install @forge/auth @forge/validation
+```
+
+Global CLI (optional):
+
+```bash
+npm install -g @forge/cli
+forge init my-app
+```
+
+## Install (monorepo / contributors)
 
 From the repo root:
 
@@ -11,8 +25,8 @@ npm run build
 
 Workspaces:
 
-- `packages/*` — framework packages
-- `examples/*` — sample apps
+- `packages/*` — publishable packages
+- `examples/*` — sample apps (private)
 
 ## TypeScript config
 

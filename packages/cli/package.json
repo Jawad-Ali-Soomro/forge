@@ -1,23 +1,52 @@
 {
   "name": "@forge/cli",
   "version": "0.1.0",
+  "description": "CLI for scaffolding and managing Forge apps",
   "type": "module",
   "bin": {
     "forge": "./dist/bin.js"
   },
   "main": "./dist/index.js",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node -e \"console.log('no tests')\""
+    "prepublishOnly": "npm run build",
+    "test": "node -e \"process.exit(0)\""
   },
-  "dependencies": {
-    "@forge/core": "*"
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "forge",
+    "cli",
+    "scaffold",
+    "generator"
+  ],
+  "author": "Jawad Ali Soomro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
+  },
+  "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/cli#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }

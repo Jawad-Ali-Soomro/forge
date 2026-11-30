@@ -3,7 +3,8 @@
 ## Guides
 
 1. [Getting started](getting-started.md)
-2. [Architecture](architecture.md)
+2. [Publishing to npm](publishing.md)
+3. [Architecture](architecture.md)
 3. [Core](core.md)
 4. [Decorators](decorators.md)
 5. [Guards, pipes & interceptors](guards-pipes-interceptors.md)

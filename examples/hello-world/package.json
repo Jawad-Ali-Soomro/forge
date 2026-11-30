@@ -1,14 +1,18 @@
 {
   "name": "@forge/example-hello",
   "private": true,
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/main.ts"
   },
   "dependencies": {
-    "@forge/auth": "*",
-    "@forge/core": "*",
-    "@forge/router": "*",
-    "@forge/validation": "*"
+    "@forge/auth": "^0.1.0",
+    "@forge/core": "^0.1.0",
+    "@forge/router": "^0.1.0",
+    "@forge/validation": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

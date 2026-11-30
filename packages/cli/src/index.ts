@@ -45,15 +45,18 @@ async function initApp(dir = '.') {
             start: 'node --import tsx src/main.ts'
           },
           dependencies: {
-            '@forge/core': '*',
-            '@forge/router': '*',
-            '@forge/auth': '*',
-            '@forge/validation': '*'
+            '@forge/core': '^0.1.0',
+            '@forge/router': '^0.1.0',
+            '@forge/auth': '^0.1.0',
+            '@forge/validation': '^0.1.0'
           },
           devDependencies: {
             tsx: '^4.19.0',
             typescript: '^5.7.0',
             '@types/node': '^22.20.7'
+          },
+          engines: {
+            node: '>=20'
           }
         },
         null,
