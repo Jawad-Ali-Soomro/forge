@@ -1,17 +1,7 @@
-# @jawad-dakhan-soomro/forge-router
+﻿# @forge-express/router
 
-High-performance trie router for [Forge](https://github.com/Jawad-Ali-Soomro/forge).
+High-performance trie router for Forge Express.
 
 ```bash
-npm install @jawad-dakhan-soomro/forge-router
+npm i @forge-express/router
 ```
-
-```ts
-import { Router } from '@jawad-dakhan-soomro/forge-router'
-
-const router = new Router()
-router.get('/users/:id', (req, res) => {})
-const match = router.match('GET', '/users/1')
-```
-
-Docs: [Router](https://github.com/Jawad-Ali-Soomro/forge/blob/main/docs/router.md)

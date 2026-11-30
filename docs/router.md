@@ -1,11 +1,11 @@
-# @jawad-dakhan-soomro/forge-router
+# @forge-express/router
 
-Standalone trie router used by `@jawad-dakhan-soomro/forge-core`.
+Standalone trie router used by `@forge-express/core`.
 
 ## Usage
 
 ```ts
-import { Router } from '@jawad-dakhan-soomro/forge-router'
+import { Router } from '@forge-express/router'
 
 const router = new Router()
 
@@ -50,5 +50,5 @@ type RouteHandler = (req: any, res: any) => unknown | Promise<unknown>
 ## From core
 
 ```ts
-import { Router } from '@jawad-dakhan-soomro/forge-core'
+import { Router } from '@forge-express/core'
 ```

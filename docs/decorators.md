@@ -1,11 +1,11 @@
 # Decorators
 
-Nest-style decorators live in `@jawad-dakhan-soomro/forge-core`. Metadata is stored with a custom WeakMap store (no `reflect-metadata` package required at runtime for Forge’s own keys).
+Nest-style decorators live in `@forge-express/core`. Metadata is stored with a custom WeakMap store (no `reflect-metadata` package required at runtime for Forge’s own keys).
 
 ## Controller & routes
 
 ```ts
-import { Controller, Get, Post, Put, Patch, Delete } from '@jawad-dakhan-soomro/forge-core'
+import { Controller, Get, Post, Put, Patch, Delete } from '@forge-express/core'
 
 @Controller('/users')
 export class UsersController {

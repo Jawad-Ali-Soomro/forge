@@ -1,4 +1,4 @@
-import type { HttpMethod } from '@jawad-dakhan-soomro/forge-router'
+import type { HttpMethod } from '@forge-express/router'
 import {
   META,
   defineClassMetadata,

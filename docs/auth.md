@@ -1,4 +1,4 @@
-# @jawad-dakhan-soomro/forge-auth
+# @forge-express/auth
 
 Zero-npm-dep auth primitives built on `node:crypto`.
 
@@ -7,7 +7,7 @@ Zero-npm-dep auth primitives built on `node:crypto`.
 HMAC-SHA256 tokens with a required secret.
 
 ```ts
-import { ForgeTokenize } from '@jawad-dakhan-soomro/forge-auth'
+import { ForgeTokenize } from '@forge-express/auth'
 
 const token = ForgeTokenize.sign(
   { sub: 'user-1', role: 'admin' },
@@ -31,7 +31,7 @@ const payload = ForgeTokenize.verify(token, SECRET)
 Salted scrypt password hashing (bcrypt-like API).
 
 ```ts
-import { ForgeEncrypt } from '@jawad-dakhan-soomro/forge-auth'
+import { ForgeEncrypt } from '@forge-express/auth'
 
 const hash = await ForgeEncrypt.hash('password123')
 const ok = await ForgeEncrypt.compare('password123', hash)
@@ -58,7 +58,7 @@ $scrypt$N=16384,r=8,p=1$<salt_b64url>$<hash_b64url>
 ## createForgeAuth (middleware)
 
 ```ts
-import { createForgeAuth } from '@jawad-dakhan-soomro/forge-auth'
+import { createForgeAuth } from '@forge-express/auth'
 
 app.use(createForgeAuth({
   secret: SECRET,
@@ -74,8 +74,8 @@ On failure throws `UnauthorizedException`.
 ## ForgeAuthGuard / createForgeAuthGuard
 
 ```ts
-import { UseGuards, Controller, Get, User } from '@jawad-dakhan-soomro/forge-core'
-import { createForgeAuthGuard } from '@jawad-dakhan-soomro/forge-auth'
+import { UseGuards, Controller, Get, User } from '@forge-express/core'
+import { createForgeAuthGuard } from '@forge-express/auth'
 
 @Controller('/profile')
 @UseGuards(createForgeAuthGuard(SECRET))

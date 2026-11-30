@@ -1,39 +1,45 @@
-﻿# Publishing to npm
+# Publishing to npm
 
-Published under [jawad-dakhan-soomro](https://www.npmjs.com/~jawad-dakhan-soomro) as `@jawad-dakhan-soomro/forge-*`.
+Org: **[forge-express](https://www.npmjs.com/org/forge-express)**
 
-The `@forge` scope on npm belongs to Atlassian and cannot be used.
+| Package | Install | Role |
+|---------|---------|------|
+| `forge-express` | `npm i forge-express` | **Main** all-in-one (+ subpaths `forge-express/core`, …) |
+| `@forge-express/router` | `npm i @forge-express/router` | Trie router |
+| `@forge-express/core` | `npm i @forge-express/core` | App, decorators, middleware |
+| `@forge-express/auth` | `npm i @forge-express/auth` | Tokenize + Encrypt + guards |
+| `@forge-express/validation` | `npm i @forge-express/validation` | Schemas |
+| `@forge-express/cli` | `npm i @forge-express/cli` | `forge` / `forge-express` CLI |
+| `create-forge-express` | `npm init forge-express` | Required for `npm init` / `npm create` |
 
-## Packages
+## Why `create-forge-express`?
 
-| Package | Order |
-|---------|-------|
-| `@jawad-dakhan-soomro/forge-router` | 1 |
-| `@jawad-dakhan-soomro/forge-core` | 2 |
-| `@jawad-dakhan-soomro/forge-auth` | 3 |
-| `@jawad-dakhan-soomro/forge-validation` | 3 |
-| `@jawad-dakhan-soomro/forge-cli` | 4 |
+npm maps:
 
-## Login
+- `npm init forge-express` → runs package **`create-forge-express`**
+- `npm create forge-express` → same
 
-```bash
-npm login
-npm whoami
-```
+Without publishing `create-forge-express`, those scaffold commands do not work. Installing the library is still just `npm i forge-express`.
 
-## Build and publish
+## Why was the main package missing before?
+
+Scoped packages were published/staged first. `forge-express` and `create-forge-express` need a successful publish after auth (browser/passkey). Publish them last, after the `@forge-express/*` deps are live at the same version.
+
+## Publish order (v1.0.0)
 
 ```bash
 npm run build
-npm publish --workspace=@jawad-dakhan-soomro/forge-router --access public
-npm publish --workspace=@jawad-dakhan-soomro/forge-core --access public
-npm publish --workspace=@jawad-dakhan-soomro/forge-auth --access public
-npm publish --workspace=@jawad-dakhan-soomro/forge-validation --access public
-npm publish --workspace=@jawad-dakhan-soomro/forge-cli --access public
+.\scripts\publish-all.ps1
 ```
 
-## Install
+Or manually:
 
 ```bash
-npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation
+npm publish --workspace=@forge-express/router --access public
+npm publish --workspace=@forge-express/core --access public
+npm publish --workspace=@forge-express/auth --access public
+npm publish --workspace=@forge-express/validation --access public
+npm publish --workspace=@forge-express/cli --access public
+npm publish --workspace=forge-express --access public
+npm publish --workspace=create-forge-express --access public
 ```

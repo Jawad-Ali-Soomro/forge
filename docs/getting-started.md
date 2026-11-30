@@ -1,88 +1,69 @@
-# Getting started
+﻿# Getting started
 
-## Install from npm
+## Install
 
-### Minimum
+### All-in-one (recommended)
 
 ```bash
-npm install @jawad-dakhan-soomro/forge-core
+npm i forge-express
 ```
 
-`@jawad-dakhan-soomro/forge-router` is installed automatically as a dependency of `@jawad-dakhan-soomro/forge-core`.
-
-### Full stack
-
-```bash
-npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation
+```ts
+import { Forge, Controller, Get } from 'forge-express'
+import { ForgeEncrypt } from 'forge-express/auth'
+import { ForgeValidate } from 'forge-express/validation'
 ```
 
-### CLI
+### Pieces (scoped packages)
 
 ```bash
-npm install -g @jawad-dakhan-soomro/forge-cli
-forge init my-app
+npm i @forge-express/core
+npm i @forge-express/auth
+npm i @forge-express/validation
+npm i @forge-express/router
+npm i @forge-express/cli
 ```
 
-Or without a global install:
+```ts
+import { Forge } from '@forge-express/core'
+import { ForgeEncrypt } from '@forge-express/auth'
+```
+
+### Scaffold
 
 ```bash
-npx @jawad-dakhan-soomro/forge-cli init my-app
+npm init forge-express my-app
 cd my-app
 npm install
 npm run dev
 ```
 
-### Package cheat sheet
-
 ```bash
-npm install @jawad-dakhan-soomro/forge-core
-npm install @jawad-dakhan-soomro/forge-router
-npm install @jawad-dakhan-soomro/forge-auth
-npm install @jawad-dakhan-soomro/forge-validation
-npm install @jawad-dakhan-soomro/forge-cli
+npm create forge-express@latest my-app
+npx create-forge-express my-app
+npx forge-express init my-app
 ```
 
 | Package | Command |
 |---------|---------|
-| Core framework | `npm install @jawad-dakhan-soomro/forge-core` |
-| Router only | `npm install @jawad-dakhan-soomro/forge-router` |
-| Auth (tokens + hashing) | `npm install @jawad-dakhan-soomro/forge-auth` |
-| Validation | `npm install @jawad-dakhan-soomro/forge-validation` |
-| CLI | `npm install -g @jawad-dakhan-soomro/forge-cli` |
+| Main | `npm i forge-express` |
+| Core | `npm i @forge-express/core` |
+| Router | `npm i @forge-express/router` |
+| Auth | `npm i @forge-express/auth` |
+| Validation | `npm i @forge-express/validation` |
+| CLI | `npm i @forge-express/cli` |
+| Scaffold | `npm init forge-express my-app` |
 
-Requires **Node.js 20+**.
-
-## TypeScript config
-
-```json
-{
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "strict": true,
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true
-  }
-}
-```
-
-Decorators need `experimentalDecorators: true`.
-
-## First app (controllers)
-
-`src/main.ts`:
+## First app
 
 ```ts
-import { Forge, Controller, Get, Post, Body } from '@jawad-dakhan-soomro/forge-core'
+import { Forge, Controller, Get, Post, Body } from 'forge-express'
 
 @Controller()
 class AppController {
   @Get()
   home() {
-    return { message: 'Welcome to Forge!' }
+    return { ok: true }
   }
 
   @Post('/echo')
@@ -91,54 +72,46 @@ class AppController {
   }
 }
 
-const app = new Forge({ maxBodySize: 1024 * 1024 })
+const app = new Forge()
 app.controller(AppController)
 await app.listen(3000)
-console.log('http://localhost:3000')
 ```
 
-Run with:
-
-```bash
-npx tsx src/main.ts
-```
-
-## Functional style
+### Functional style
 
 ```ts
-import { Forge } from '@jawad-dakhan-soomro/forge-core'
+import { Forge } from 'forge-express'
 
 const app = new Forge()
-
-app.get('/', () => ({ ok: true }))
-app.get('/users/:id', req => ({ id: req.params.id }))
-app.post('/users', req => ({ created: req.body }))
-
+app.get('/', () => ({ message: 'Welcome to Forge!' }))
 await app.listen(3000)
 ```
 
-## Auth in 5 minutes
-
-```bash
-npm install @jawad-dakhan-soomro/forge-core @jawad-dakhan-soomro/forge-auth
-```
+## Auth example
 
 ```ts
-import { Forge, Controller, Get, Post, Body, User, UseGuards } from '@jawad-dakhan-soomro/forge-core'
-import { ForgeEncrypt, ForgeTokenize, createForgeAuthGuard } from '@jawad-dakhan-soomro/forge-auth'
+import {
+  Forge,
+  Controller,
+  Get,
+  Post,
+  Body,
+  User,
+  UseGuards,
+  ForgeTokenize,
+  createForgeAuthGuard
+} from 'forge-express'
 
-const SECRET = process.env.FORGE_AUTH_SECRET ?? 'dev-secret'
+const SECRET = process.env.FORGE_AUTH_SECRET ?? 'change-me'
 
 @Controller('/auth')
 class AuthController {
   @Post('/login')
-  async login(@Body() body: { username?: string; password?: string }) {
-    const token = ForgeTokenize.sign(
-      { sub: body?.username },
-      SECRET,
-      { expiresIn: 3600 }
-    )
-    return { accessToken: token, tokenType: 'Bearer' }
+  login(@Body() body: { username: string }) {
+    const token = ForgeTokenize.sign({ sub: body.username }, SECRET, {
+      expiresIn: 3600
+    })
+    return { accessToken: token }
   }
 }
 
@@ -146,7 +119,7 @@ class AuthController {
 @UseGuards(createForgeAuthGuard(SECRET))
 class MeController {
   @Get()
-  profile(@User() user: { sub?: string }) {
+  me(@User() user: { sub?: string }) {
     return { user }
   }
 }
@@ -156,39 +129,17 @@ app.controller(AuthController, MeController)
 await app.listen(3000)
 ```
 
-Password hashing:
+## TypeScript
 
-```ts
-const hash = await ForgeEncrypt.hash('password123')
-const ok = await ForgeEncrypt.compare('password123', hash)
-```
-
-## Validation
-
-```bash
-npm install @jawad-dakhan-soomro/forge-validation
-```
-
-```ts
-import { ForgeValidate, ForgeValidationError } from '@jawad-dakhan-soomro/forge-validation'
-import { BadRequestException } from '@jawad-dakhan-soomro/forge-core'
-
-try {
-  const data = ForgeValidate.object({
-    email: ForgeValidate.string({ email: true }),
-    age: ForgeValidate.optional(ForgeValidate.number({ min: 0 }))
-  }).parse(req.body)
-} catch (error) {
-  if (error instanceof ForgeValidationError) {
-    throw new BadRequestException(error.message)
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
   }
-  throw error
 }
 ```
-
-## Next
-
-- [Core](core.md) — options, listen, cluster
-- [Decorators](decorators.md) — controllers & params
-- [Auth](auth.md) — tokenize & encrypt
-- [API reference](api-reference.md)

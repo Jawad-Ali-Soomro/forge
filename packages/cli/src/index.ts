@@ -1,7 +1,7 @@
 import { mkdir, writeFile, access } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const VERSION = '0.1.0'
+const VERSION = '1.0.3'
 
 function printHelp() {
   console.log(`Forge CLI v${VERSION}
@@ -45,10 +45,7 @@ async function initApp(dir = '.') {
             start: 'node --import tsx src/main.ts'
           },
           dependencies: {
-            '@jawad-dakhan-soomro/forge-core': '^0.1.0',
-            '@jawad-dakhan-soomro/forge-router': '^0.1.0',
-            '@jawad-dakhan-soomro/forge-auth': '^0.1.0',
-            '@jawad-dakhan-soomro/forge-validation': '^0.1.0'
+            'forge-express': '^1.0.3'
           },
           devDependencies: {
             tsx: '^4.19.0',
@@ -69,7 +66,7 @@ async function initApp(dir = '.') {
   if (!(await exists(mainPath))) {
     await writeFile(
       mainPath,
-      `import { Forge } from '@jawad-dakhan-soomro/forge-core'
+      `import { Forge } from 'forge-express'
 
 const app = new Forge()
 

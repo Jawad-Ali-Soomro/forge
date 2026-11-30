@@ -1,4 +1,4 @@
-# @jawad-dakhan-soomro/forge-core
+# @forge-express/core
 
 Application runtime: HTTP server, middleware, controllers, guards, pipes, interceptors, and errors.
 
@@ -7,7 +7,7 @@ Application runtime: HTTP server, middleware, controllers, guards, pipes, interc
 In this monorepo it is available as a workspace package:
 
 ```ts
-import { Forge } from '@jawad-dakhan-soomro/forge-core'
+import { Forge } from '@forge-express/core'
 ```
 
 ## Create an application
@@ -96,7 +96,7 @@ If a handler returns a value and the response is not already sent, Forge calls `
 Each request runs inside `AsyncLocalStorage`:
 
 ```ts
-import { getRequestContext } from '@jawad-dakhan-soomro/forge-core'
+import { getRequestContext } from '@forge-express/core'
 
 const ctx = getRequestContext()
 ctx.set('traceId', '...')
@@ -104,4 +104,4 @@ ctx.set('traceId', '...')
 
 ## Re-exports
 
-`@jawad-dakhan-soomro/forge-core` re-exports `Router`, `HttpMethod`, and `RouteHandler` from `@jawad-dakhan-soomro/forge-router` for convenience.
+`@forge-express/core` re-exports `Router`, `HttpMethod`, and `RouteHandler` from `@forge-express/router` for convenience.

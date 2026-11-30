@@ -1,23 +1,24 @@
 {
-  "name": "forge",
+  "name": "forge-monorepo",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.3",
   "description": "Forge framework monorepo",
   "type": "module",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspace=@jawad-dakhan-soomro/forge-router && npm run build --workspace=@jawad-dakhan-soomro/forge-core && npm run build --workspace=@jawad-dakhan-soomro/forge-auth && npm run build --workspace=@jawad-dakhan-soomro/forge-validation && npm run build --workspace=@jawad-dakhan-soomro/forge-cli",
+    "build": "npm run build --workspace=@forge-express/router && npm run build --workspace=@forge-express/core && npm run build --workspace=@forge-express/auth && npm run build --workspace=@forge-express/validation && npm run build --workspace=@forge-express/cli && npm run build --workspace=forge-express && npm run build --workspace=create-forge-express",
     "test": "npm run test --workspaces --if-present",
-    "pack:check": "npm run build && npm pack --workspace=@jawad-dakhan-soomro/forge-router --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-core --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-auth --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-validation --dry-run && npm pack --workspace=@jawad-dakhan-soomro/forge-cli --dry-run",
-    "release:order": "node -e \"console.log('Publish order: @jawad-dakhan-soomro/forge-router -> @jawad-dakhan-soomro/forge-core -> @jawad-dakhan-soomro/forge-auth @jawad-dakhan-soomro/forge-validation @jawad-dakhan-soomro/forge-cli')\""
+    "pack:check": "npm run build && npm pack --workspace=@forge-express/router --dry-run && npm pack --workspace=@forge-express/core --dry-run && npm pack --workspace=@forge-express/auth --dry-run && npm pack --workspace=@forge-express/validation --dry-run && npm pack --workspace=@forge-express/cli --dry-run && npm pack --workspace=forge-express --dry-run && npm pack --workspace=create-forge-express --dry-run"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "dts-bundle-generator": "^10.0.0",
+    "esbuild": "0.25.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"

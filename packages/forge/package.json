@@ -1,0 +1,93 @@
+{
+  "name": "forge-express",
+  "version": "1.0.3",
+  "description": "Forge Express — high-throughput Node.js HTTP framework (all-in-one: core, auth, validation, router, cli)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./core": {
+      "import": "./dist/core.js",
+      "default": "./dist/core.js",
+      "types": "./dist/core.d.ts"
+    },
+    "./router": {
+      "import": "./dist/router.js",
+      "default": "./dist/router.js",
+      "types": "./dist/router.d.ts"
+    },
+    "./auth": {
+      "import": "./dist/auth.js",
+      "default": "./dist/auth.js",
+      "types": "./dist/auth.d.ts"
+    },
+    "./validation": {
+      "import": "./dist/validation.js",
+      "default": "./dist/validation.js",
+      "types": "./dist/validation.d.ts"
+    },
+    "./cli": {
+      "import": "./dist/cli.js",
+      "default": "./dist/cli.js",
+      "types": "./dist/cli.d.ts"
+    }
+  },
+  "bin": {
+    "forge-express": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "prepublishOnly": "npm run build",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@forge-express/auth": "^1.0.3",
+    "@forge-express/cli": "^1.0.3",
+    "@forge-express/core": "^1.0.3",
+    "@forge-express/router": "^1.0.3",
+    "@forge-express/validation": "^1.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "forge",
+    "forge-express",
+    "http",
+    "framework",
+    "express",
+    "nodejs",
+    "typescript",
+    "decorators",
+    "middleware",
+    "auth",
+    "validation",
+    "cli",
+    "nest"
+  ],
+  "author": "Jawad Dakhan Soomro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
+    "directory": "packages/forge"
+  },
+  "bugs": {
+    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
+  },
+  "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/forge#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "types": "./dist/index.d.ts"
+}

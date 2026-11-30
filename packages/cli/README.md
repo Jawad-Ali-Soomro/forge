@@ -1,18 +1,12 @@
-# @jawad-dakhan-soomro/forge-cli
+﻿# @forge-express/cli
 
-CLI for [Forge](https://github.com/Jawad-Ali-Soomro/forge).
-
-```bash
-npm install -g @jawad-dakhan-soomro/forge-cli
-forge init my-app
-```
-
-Or:
+CLI to scaffold Forge Express apps.
 
 ```bash
-npx @jawad-dakhan-soomro/forge-cli init my-app
+npm i -g @forge-express/cli
+forge-express init my-app
 ```
 
-Commands: `init`, `version`, `help`
-
-Docs: [CLI](https://github.com/Jawad-Ali-Soomro/forge/blob/main/docs/cli.md)
+```bash
+npx forge-express init my-app
+```

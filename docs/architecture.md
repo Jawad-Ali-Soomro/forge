@@ -1,33 +1,38 @@
-# Architecture
+﻿# Architecture
 
 ## Monorepo layout
 
 ```text
 forge/
   packages/
-    core/          @jawad-dakhan-soomro/forge-core
-    router/        @jawad-dakhan-soomro/forge-router
-    auth/          @jawad-dakhan-soomro/forge-auth
-    validation/    @jawad-dakhan-soomro/forge-validation
-    cli/           @jawad-dakhan-soomro/forge-cli
+    forge/                 forge-express (umbrella + subpaths)
+    create-forge-express/  create-forge-express
+    core/                  @forge-express/core
+    router/                @forge-express/router
+    auth/                  @forge-express/auth
+    validation/            @forge-express/validation
+    cli/                   @forge-express/cli
   docs/
 ```
 
 ## Dependency graph
 
 ```text
-@jawad-dakhan-soomro/forge-router          (standalone)
+@forge-express/router
         ^
-@jawad-dakhan-soomro/forge-core  ----------+
-        ^              |
-@jawad-dakhan-soomro/forge-auth            |
-@jawad-dakhan-soomro/forge-validation      |
-@jawad-dakhan-soomro/forge-cli
+@forge-express/core
+        ^
+@forge-express/auth
+@forge-express/validation
+@forge-express/cli
+        ^
+forge-express
+create-forge-express -> @forge-express/cli
 ```
 
-- `@jawad-dakhan-soomro/forge-core` depends on `@jawad-dakhan-soomro/forge-router`
-- `@jawad-dakhan-soomro/forge-auth` and `@jawad-dakhan-soomro/forge-validation` depend on `@jawad-dakhan-soomro/forge-core`
-- Install what you need from npm; core alone is enough for a basic API
+- Prefer `npm i forge-express`
+- Subpaths: `forge-express/core`, `forge-express/auth`, `forge-express/router`, `forge-express/validation`, `forge-express/cli`
+- Pieces: `npm i @forge-express/core` (and siblings)
 
 ## Request pipeline
 
@@ -39,27 +44,10 @@ Client
   -> trie router match
   -> optional body parse (skipped for GET/HEAD/OPTIONS)
   -> global middleware
-  -> route handler
-       -> route middlewares
-       -> guards
-       -> interceptors
-       -> pipes + param resolve
-       -> controller method / functional handler
-  -> auto JSON response if handler returns a value
-  -> HttpException mapping on errors
+  -> route middleware
+  -> guards
+  -> pipes
+  -> handler
+  -> interceptors
+  -> response
 ```
-
-## Performance
-
-- Method-scoped trie router
-- Skip body parsing for safe methods and empty bodies
-- Manual query parsing
-- Tunable keep-alive / header / request timeouts
-- `clusterListen` via `node:cluster`
-
-## Security primitives
-
-Node builtins only (`node:crypto`):
-
-- **ForgeTokenize** — HS256 HMAC, required secret
-- **ForgeEncrypt** — scrypt + random salt per hash

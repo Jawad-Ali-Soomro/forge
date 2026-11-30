@@ -1,10 +1,23 @@
-# @jawad-dakhan-soomro/forge-cli
+# CLI
 
-Command-line tooling for Forge apps.
+Scaffold and manage Forge apps.
 
-## Commands
+## Recommended
 
 ```bash
+npm init forge-express my-app
+```
+
+```bash
+npm create forge-express@latest my-app
+npx create-forge-express my-app
+npx forge-express init my-app
+```
+
+## Via forge-cli
+
+```bash
+npx @forge-express/cli init my-app
 npx forge help
 npx forge version
 npx forge init [dir]
@@ -20,7 +33,7 @@ npx forge init [dir]
 
 Creates (if missing):
 
-- `package.json` with `@jawad-dakhan-soomro/forge-core`, `@jawad-dakhan-soomro/forge-router`, `@jawad-dakhan-soomro/forge-auth`, `@jawad-dakhan-soomro/forge-validation`
+- `package.json` with `forge-express`
 - `src/main.ts` minimal server
 
 Then:
@@ -34,7 +47,7 @@ npm run dev
 ## Programmatic use
 
 ```ts
-import { runCli } from '@jawad-dakhan-soomro/forge-cli'
+import { runCli } from '@forge-express/cli'
 
 await runCli(['init', 'my-app'])
 ```

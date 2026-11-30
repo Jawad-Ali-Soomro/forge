@@ -1,32 +1,49 @@
 {
-  "name": "@jawad-dakhan-soomro/forge-auth",
-  "version": "0.1.0",
-  "description": "Forge auth — tokenize, encrypt (scrypt), middleware and guards",
+  "name": "@forge-express/auth",
+  "version": "1.0.3",
+  "description": "Forge Express auth — HS256 tokenize, scrypt password hashing, auth guards and middleware",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "default": "./dist/index.js"
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist", "LICENSE", "README.md"],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node ../../scripts/build-package.mjs",
     "prepublishOnly": "npm run build",
     "test": "node -e \"process.exit(0)\""
   },
   "peerDependencies": {
-    "@jawad-dakhan-soomro/forge-core": "^0.1.0"
+    "@forge-express/core": "^1.0.1"
   },
   "dependencies": {
-    "@jawad-dakhan-soomro/forge-core": "^0.1.0"
+    "@forge-express/core": "^1.0.3"
   },
-  "engines": { "node": ">=20" },
-  "keywords": ["forge", "auth", "jwt", "tokenize", "scrypt", "password", "guard"],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "forge",
+    "forge-express",
+    "auth",
+    "jwt",
+    "tokenize",
+    "scrypt",
+    "password",
+    "guard",
+    "nodejs",
+    "typescript",
+    "express"
+  ],
   "author": "Jawad Dakhan Soomro",
   "license": "MIT",
   "repository": {
@@ -34,8 +51,13 @@
     "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
     "directory": "packages/auth"
   },
-  "bugs": { "url": "https://github.com/Jawad-Ali-Soomro/forge/issues" },
+  "bugs": {
+    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
+  },
   "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/auth#readme",
-  "publishConfig": { "access": "public" },
-  "sideEffects": false
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts"
 }

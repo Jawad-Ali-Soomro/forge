@@ -1,6 +1,6 @@
 # Errors
 
-All HTTP-facing errors extend `HttpException` from `@jawad-dakhan-soomro/forge-core`.
+All HTTP-facing errors extend `HttpException` from `@forge-express/core`.
 
 ## Built-in exceptions
 
@@ -40,8 +40,8 @@ Unknown errors become:
 
 | Error | Package | When |
 |-------|---------|------|
-| `ForgeTokenError` | `@jawad-dakhan-soomro/forge-auth` | Token sign/verify failures (usually wrapped by auth guard/middleware into 401) |
-| `ForgeValidationError` | `@jawad-dakhan-soomro/forge-validation` | Schema parse failures (convert to `BadRequestException` in handlers, or use `createForgeValidate`) |
+| `ForgeTokenError` | `@forge-express/auth` | Token sign/verify failures (usually wrapped by auth guard/middleware into 401) |
+| `ForgeValidationError` | `@forge-express/validation` | Schema parse failures (convert to `BadRequestException` in handlers, or use `createForgeValidate`) |
 
 ## Body parser errors
 

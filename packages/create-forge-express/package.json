@@ -1,0 +1,50 @@
+{
+  "name": "create-forge-express",
+  "version": "1.0.3",
+  "description": "Create a Forge Express app — used by npm init forge-express / npm create forge-express",
+  "type": "module",
+  "bin": {
+    "create-forge-express": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "prepublishOnly": "npm run build",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@forge-express/cli": "^1.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "forge",
+    "forge-express",
+    "create",
+    "scaffold",
+    "init",
+    "npm-init",
+    "generator",
+    "nodejs",
+    "express"
+  ],
+  "author": "Jawad Dakhan Soomro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
+    "directory": "packages/create-forge-express"
+  },
+  "bugs": {
+    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
+  },
+  "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/create-forge-express#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}

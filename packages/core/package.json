@@ -1,29 +1,48 @@
 {
-  "name": "@jawad-dakhan-soomro/forge-core",
-  "version": "0.1.0",
-  "description": "Forge HTTP framework core — app, middleware, decorators, guards, pipes, interceptors",
+  "name": "@forge-express/core",
+  "version": "1.0.3",
+  "description": "Forge Express core — HTTP app, middleware, Nest-style decorators, guards, pipes, interceptors",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "default": "./dist/index.js"
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist", "LICENSE", "README.md"],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node ../../scripts/build-package.mjs",
     "prepublishOnly": "npm run build",
     "test": "node -e \"process.exit(0)\""
   },
   "dependencies": {
-    "@jawad-dakhan-soomro/forge-router": "^0.1.0"
+    "@forge-express/router": "^1.0.3"
   },
-  "engines": { "node": ">=20" },
-  "keywords": ["forge", "http", "framework", "express", "decorators", "middleware", "nodejs"],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "forge",
+    "forge-express",
+    "http",
+    "framework",
+    "express",
+    "decorators",
+    "middleware",
+    "nodejs",
+    "typescript",
+    "nest",
+    "guards",
+    "pipes",
+    "interceptors"
+  ],
   "author": "Jawad Dakhan Soomro",
   "license": "MIT",
   "repository": {
@@ -31,8 +50,13 @@
     "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
     "directory": "packages/core"
   },
-  "bugs": { "url": "https://github.com/Jawad-Ali-Soomro/forge/issues" },
+  "bugs": {
+    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
+  },
   "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/core#readme",
-  "publishConfig": { "access": "public" },
-  "sideEffects": false
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts"
 }

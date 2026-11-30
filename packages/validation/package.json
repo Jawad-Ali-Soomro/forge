@@ -1,32 +1,46 @@
 {
-  "name": "@jawad-dakhan-soomro/forge-validation",
-  "version": "0.1.0",
-  "description": "Forge schema validation and request validate middleware",
+  "name": "@forge-express/validation",
+  "version": "1.0.3",
+  "description": "Forge Express schema validation and request validation middleware",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "default": "./dist/index.js"
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist", "LICENSE", "README.md"],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node ../../scripts/build-package.mjs",
     "prepublishOnly": "npm run build",
     "test": "node -e \"process.exit(0)\""
   },
   "peerDependencies": {
-    "@jawad-dakhan-soomro/forge-core": "^0.1.0"
+    "@forge-express/core": "^1.0.1"
   },
   "dependencies": {
-    "@jawad-dakhan-soomro/forge-core": "^0.1.0"
+    "@forge-express/core": "^1.0.3"
   },
-  "engines": { "node": ">=20" },
-  "keywords": ["forge", "validation", "schema", "middleware"],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "forge",
+    "forge-express",
+    "validation",
+    "schema",
+    "middleware",
+    "nodejs",
+    "typescript",
+    "express"
+  ],
   "author": "Jawad Dakhan Soomro",
   "license": "MIT",
   "repository": {
@@ -34,8 +48,13 @@
     "url": "git+https://github.com/Jawad-Ali-Soomro/forge.git",
     "directory": "packages/validation"
   },
-  "bugs": { "url": "https://github.com/Jawad-Ali-Soomro/forge/issues" },
+  "bugs": {
+    "url": "https://github.com/Jawad-Ali-Soomro/forge/issues"
+  },
   "homepage": "https://github.com/Jawad-Ali-Soomro/forge/tree/main/packages/validation#readme",
-  "publishConfig": { "access": "public" },
-  "sideEffects": false
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts"
 }

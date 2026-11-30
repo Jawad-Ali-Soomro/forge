@@ -5,7 +5,7 @@ Forge middleware is Koa-style: `(context, next) => ...`.
 ## Global middleware
 
 ```ts
-import type { Middleware } from '@jawad-dakhan-soomro/forge-core'
+import type { Middleware } from '@forge-express/core'
 
 const logger: Middleware = async (context, next) => {
   const start = Date.now()
@@ -49,10 +49,10 @@ Use this bag for request-scoped data (user, request id, etc.).
 
 ## Auth as middleware
 
-`@jawad-dakhan-soomro/forge-auth` also exposes middleware form:
+`@forge-express/auth` also exposes middleware form:
 
 ```ts
-import { createForgeAuth } from '@jawad-dakhan-soomro/forge-auth'
+import { createForgeAuth } from '@forge-express/auth'
 
 app.use(async (context, next) => {
   if (!context.req.url.startsWith('/api')) {
